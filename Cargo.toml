@@ -1,0 +1,32 @@
+[package]
+name = "shm-spsc-ring"
+version = "0.1.0"
+edition = "2024"
+description = "A lock-free bounded ring buffer for inter-process communication over shared memory"
+license = "MIT"
+
+[lib]
+name = "shm_spsc_ring"
+path = "src/lib.rs"
+
+[dependencies]
+shared_memory = "0.12.4"
+
+[dev-dependencies]
+criterion = { version = "0.5", features = ["html_reports"] }
+
+[[bin]]
+name = "producer"
+path = "src/bin/producer.rs"
+
+[[bin]]
+name = "consumer"
+path = "src/bin/consumer.rs"
+
+[[bench]]
+name = "ring_buffer"
+harness = false
+
+[profile.bench]
+lto = true
+codegen-units = 1
