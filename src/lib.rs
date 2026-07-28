@@ -260,6 +260,7 @@ mod tests {
         assert_eq!(expected, TOTAL);
     }
 
+    #[cfg(not(miri))]
     #[test]
     fn test_high_frequency_spsc() {
         const TOTAL_PACKETS: u32 = 100_000_000;
